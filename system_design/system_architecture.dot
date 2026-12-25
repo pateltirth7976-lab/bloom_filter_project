@@ -1,0 +1,73 @@
+
+digraph SystemArchitecture {
+    rankdir=TB;
+    graph [
+        label="Bloom Filter vs Hash Table - System Architecture",
+        labelloc=t,
+        fontsize=20,
+        fontname="Arial",
+        nodesep=0.45,
+        ranksep=0.65,
+        bgcolor="white"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#EAF2F8",
+        color="#2874A6",
+        fontname="Arial",
+        fontsize=11,
+        margin="0.18,0.12"
+    ];
+
+    edge [
+        color="#555555",
+        arrowsize=0.8
+    ];
+
+    input [label="Input Dataset\nEmail addresses / strings"];
+    prep [label="Data Preparation\nGenerate items and queries"];
+
+    bloom [label="Bloom Filter\nBit array + SHA-256 hashing",
+           fillcolor="#D5F5E3", color="#239B56"];
+
+    hash [label="Hash Table\nPython set",
+          fillcolor="#FDEBD0", color="#CA6F1E"];
+
+    testing [label="Membership Testing"];
+    benchmark [label="Performance Benchmarking"];
+
+    memory [label="Memory Usage"];
+    insertion [label="Insertion Time"];
+    lookup [label="Lookup Time"];
+    fpr [label="False Positive Rate"];
+
+    csv [label="Experiment Results\nCSV Files"];
+    graphs [label="Data Analysis and Graphs"];
+    dashboard [label="Streamlit Dashboard",
+               fillcolor="#E8DAEF", color="#884EA0"];
+
+    input -> prep;
+    prep -> bloom;
+    prep -> hash;
+
+    bloom -> testing;
+    hash -> testing;
+
+    testing -> benchmark;
+
+    benchmark -> memory;
+    benchmark -> insertion;
+    benchmark -> lookup;
+    benchmark -> fpr;
+
+    memory -> csv;
+    insertion -> csv;
+    lookup -> csv;
+    fpr -> csv;
+
+    csv -> graphs;
+    csv -> dashboard;
+    graphs -> dashboard;
+}

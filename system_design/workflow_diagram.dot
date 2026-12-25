@@ -1,0 +1,42 @@
+
+digraph SystemWorkflow {
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor=lightblue, fontname="Arial"];
+    edge [fontname="Arial"];
+
+    A [label="Start"];
+    B [label="Generate Dataset"];
+    C [label="Generate Membership Queries"];
+
+    D [label="Run Bloom Filter"];
+    E [label="Run Hash Table"];
+
+    F [label="Insert Items into Bloom Filter"];
+    G [label="Insert Items into Hash Table"];
+
+    H [label="Test Present and Absent Queries"];
+    I [label="Test Present and Absent Queries"];
+
+    J [label="Measure Memory, Insertion and Lookup Time"];
+    K [label="Measure Memory, Insertion and Lookup Time"];
+
+    L [label="Calculate False Positive Rate"];
+    M [label="Check Exact Membership Results"];
+
+    N [label="Save Experimental Results to CSV"];
+    O [label="Generate Graphs"];
+    P [label="Display Results in Streamlit Dashboard"];
+    Q [label="End"];
+
+    A -> B -> C;
+    C -> D;
+    C -> E;
+
+    D -> F -> H -> J -> L;
+    E -> G -> I -> K -> M;
+
+    L -> N;
+    M -> N;
+
+    N -> O -> P -> Q;
+}

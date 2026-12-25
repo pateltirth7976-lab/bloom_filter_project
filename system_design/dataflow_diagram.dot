@@ -1,0 +1,51 @@
+
+digraph DataFlowDiagram {
+
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fillcolor=lightblue, fontname="Arial"];
+    edge [fontname="Arial"];
+
+    A [label="Input Email Dataset"];
+    B [label="Data Preparation"];
+    C [label="Membership Query Generation"];
+
+    D [label="Bloom Filter Processing"];
+    E [label="Hash Table Processing"];
+
+    F [label="Bloom Filter Results"];
+    G [label="Hash Table Results"];
+
+    H [label="Performance Measurement"];
+
+    I [label="Memory Usage"];
+    J [label="Insertion Time"];
+    K [label="Lookup Time"];
+    L [label="False Positive Rate"];
+
+    M [label="CSV Result Files"];
+    N [label="Data Analysis"];
+    O [label="Graphs and Streamlit Dashboard"];
+
+    A -> B -> C;
+
+    C -> D;
+    C -> E;
+
+    D -> F;
+    E -> G;
+
+    F -> H;
+    G -> H;
+
+    H -> I;
+    H -> J;
+    H -> K;
+    H -> L;
+
+    I -> M;
+    J -> M;
+    K -> M;
+    L -> M;
+
+    M -> N -> O;
+}
